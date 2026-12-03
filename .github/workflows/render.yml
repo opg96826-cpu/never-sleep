@@ -50,9 +50,9 @@ jobs:
           ls chunk-*.mp4 | sort -V > list.txt
           sed -i "s/^/file '/; s/$/'/" list.txt
           ffmpeg -y -v error -f concat -safe 0 -i list.txt -c copy silent.mp4
-          ffmpeg -y -v error -i silent.mp4 -i project/voice.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -shortest drive-straight-up.mp4
+          ffmpeg -y -v error -i silent.mp4 -i project/voice.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -shortest never-sleep.mp4
       - uses: actions/upload-artifact@v4
         with:
           name: final-video
-          path: drive-straight-up.mp4
+          path: never-sleep.mp4
           retention-days: 7
